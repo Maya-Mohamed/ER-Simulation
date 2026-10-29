@@ -15,8 +15,6 @@ ER-Simulation/
 
 documentation:
 
-Maya: responsible for hospital class
-
 initial version:
 handles three inputs and rejects texts and numbers less than 1.
 implemented ->
@@ -26,15 +24,39 @@ input reading and validation logic.
 - main for aking for input and validating it.
 ----------------------------------------------------------------
 
-Person 2 — Semaphore.java and TreatmentRooms.java
+Maya — Semaphore.java and TreatmentRooms.java
 
-Implement a custom semaphore based on the lab material.	[Assignment]
-Add a timed acquire method that returns false if the resource isn't available within the specified time.	[Assignment]
-Use a 3-second timeout when a doctor tries to acquire a treatment room.	[Assignment]
-Ensure there are exactly two treatment rooms shared by all doctors.	[Assignment]
-Implement room acquisition and release safely.	[Both] The resource must be synchronized; the exact method design is your choice.
-Prevent race conditions and deadlocks.	[Assignment]
-Choose constructor arguments and public method names.	[Implementation choice]
+### Semaphore.java
+
+- the semaphore synchronize doctors across treatment rooms so across our **2** treament rooms only one doctor can be in each one.
+- a permit represents an available treatment room. If both rooms are occupied, a doctor must wait for one to become free, but only for the specified time limit.
+
+Implemented a custom semaphore to control access to shared resources in the hospital simulation.
+
+- **Constructor:** Initializes the semaphore with a specified number of available permits and rejects negative values.
+- **`acquire()`:** Acquires a permit, waiting until one becomes available if none are free.
+- **`tryAcquire(long timeoutMillis)`:** Attempts to acquire a permit within a specified time limit. If no permit becomes available before the timeout expires, it returns `false`. The method recalculates the remaining waiting time after each wait.
+- **`release()`:** Releases a permit and notifies waiting threads that a permit may now be available.
+
+The semaphore uses Java's `synchronized`, `wait()`, and `notifyAll()` mechanisms to coordinate concurrent threads safely.
+
+For the hospital simulation, the semaphore can manage the two treatment rooms, with a timeout of 3 seconds for doctors attempting to acquire a room.
+
+-----------------------------------------------------------------------------------
+
+### TreatmentRooms.java
+
+Manages access to the hospital's two treatment rooms using the custom `Semaphore` class.
+
+- **Constructor:** Initializes a semaphore with 2 permits, representing the two available treatment rooms.
+- **`tryEnter(long timeoutMillis)`:** Allows a doctor to attempt to acquire a treatment room within a specified time limit. Returns `true` if successful or `false` if the timeout expires.
+- **`leave()`:** Releases the permit when a doctor finishes treating a patient, making the room available to another doctor.
+
+**Connection to Semaphore.java:** `TreatmentRooms` uses the custom semaphore to track available rooms and coordinate access between concurrent doctors. The semaphore handles synchronization and waiting, so multiple doctors cannot occupy more than two treatment rooms simultaneously.
+
+**Connection to Doctor.java:** A doctor calls `tryEnter(3000)` before starting treatment. If it returns `true`, the doctor treats the patient and calls `leave()` afterward. If it returns `false`, the doctor returns the patient to the waiting room, as required by the assignment.
+
+---------------------------------------------------------------------------------------------
 
 Person 5 — WaitingRoom.java
 
