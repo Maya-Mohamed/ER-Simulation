@@ -19,7 +19,7 @@ public class Semaphore {
         permits--;
     }
 
-    public synchronized boolean tryAcquire(long timeoutMillis)
+    //public synchronized boolean tryAcquire(long timeoutMillis)
 
     /**
      * Attempts to acquire one permit within the specified time limit.
@@ -37,7 +37,6 @@ public class Semaphore {
 
 public synchronized boolean tryAcquire(long timeoutMillis)
         throws InterruptedException {
-            throws InterruptedException {
         if (timeoutMillis < 0) {
             throw new IllegalArgumentException(
                 "Timeout cannot be negative."

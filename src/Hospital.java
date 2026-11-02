@@ -12,7 +12,7 @@ public class Hospital {
 
             if (!scanner.hasNextInt()) { // hasNextInt() checks whether the input is a valid Java int.
                 System.out.println("Invalid input. Please enter an integer.");
-                scanner.next(); scanner.next() //consumes invalid text so the loop can continue.
+                scanner.next(); scanner.next(); //consumes invalid text so the loop can continue.
                 continue;
             }
 
